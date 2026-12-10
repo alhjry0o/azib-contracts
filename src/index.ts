@@ -1,14 +1,15 @@
 // Public surface of azib-contracts.
 //
-// NAME CLASH (declared): the unified ADMIN disbursement axis (5 values) and the
-// finance disbursement MACHINE (6 workflow values) share four export names.
-// At the root the machine keeps its original names; the admin axis is aliased
-// with an Admin/ADMIN prefix. Importing the subpaths ('./enums',
-// './state-machines') gives the original names on both sides.
-// No status VALUE is renamed anywhere.
+// DECLARED NAME CLASHES (no status VALUE is renamed anywhere):
+//  1) unified ADMIN disbursement axis (5) vs finance disbursement MACHINE (6)
+//     -> machine keeps original names; admin axis is ADMIN_* / Admin*.
+//  2) unified application axis vs JOB application machine (6 shared names)
+//     -> job machine is JOB_APPLICATION_* / JobApplication*.
+// Subpath imports give the original names on both sides.
 
 export * from './errors';
 export * from './result';
+export * from './types';
 
 export type {
   ApplicationStatus,
@@ -68,6 +69,50 @@ export {
   isDisbursementTerminal as isAdminDisbursementTerminal,
 } from './enums';
 
+// Core financial/application machines (original names).
 export * from './state-machines';
+
+// Deferred domain machines.
+export * from './state-machines/partners';
+export * from './state-machines/souk';
+export * from './state-machines/volunteers';
+export * from './state-machines/weddings';
+
+// Jobs: job-machine names are unique; application-machine clashes are aliased.
+export type { JobWorkflowStatus, JobActor, JobTransition } from './state-machines/jobs';
+export {
+  JOB_STATUSES,
+  JOB_TRANSITIONS,
+  isJobWorkflowStatus,
+  toJobWorkflowStatus,
+  canJobTransition,
+  nextJobStatuses,
+  assertJobTransition,
+  isClientWritableJobStatus,
+} from './state-machines/jobs';
+export type {
+  ApplicationWorkflowStatus as JobApplicationWorkflowStatus,
+  ApplicationActor as JobApplicationActor,
+  ApplicationTransition as JobApplicationTransition,
+  TimelineStep as JobApplicationTimelineStep,
+} from './state-machines/jobs';
+export {
+  APPLICATION_STATUSES as JOB_APPLICATION_STATUSES,
+  APPLICATION_TRANSITIONS as JOB_APPLICATION_TRANSITIONS,
+  isApplicationWorkflowStatus as isJobApplicationWorkflowStatus,
+  toApplicationWorkflowStatus as toJobApplicationWorkflowStatus,
+  isApplicationTerminal as isJobApplicationTerminal,
+  isActiveApplicationStatus as isActiveJobApplicationStatus,
+  canApplicationTransition as canJobApplicationTransition,
+  nextApplicationStatuses as nextJobApplicationStatuses,
+  assertApplicationTransition as assertJobApplicationTransition,
+  buildTimeline as buildJobApplicationTimeline,
+} from './state-machines/jobs';
+
 export * from './privacy';
 export * from './search';
+export * from './schemas';
+export * from './tokens';
+export * from './eligibility';
+export * from './cost-sharing';
+export * from './budget';
