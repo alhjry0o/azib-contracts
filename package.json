@@ -43,6 +43,50 @@
     "./search": {
       "types": "./dist/search/index.d.ts",
       "import": "./dist/search/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/index.d.ts",
+      "import": "./dist/schemas/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "import": "./dist/tokens/index.js"
+    },
+    "./eligibility": {
+      "types": "./dist/eligibility/index.d.ts",
+      "import": "./dist/eligibility/index.js"
+    },
+    "./cost-sharing": {
+      "types": "./dist/cost-sharing/index.d.ts",
+      "import": "./dist/cost-sharing/index.js"
+    },
+    "./budget": {
+      "types": "./dist/budget/index.d.ts",
+      "import": "./dist/budget/index.js"
+    },
+    "./state-machines/partners": {
+      "types": "./dist/state-machines/partners.d.ts",
+      "import": "./dist/state-machines/partners.js"
+    },
+    "./state-machines/souk": {
+      "types": "./dist/state-machines/souk.d.ts",
+      "import": "./dist/state-machines/souk.js"
+    },
+    "./state-machines/jobs": {
+      "types": "./dist/state-machines/jobs.d.ts",
+      "import": "./dist/state-machines/jobs.js"
+    },
+    "./state-machines/volunteers": {
+      "types": "./dist/state-machines/volunteers.d.ts",
+      "import": "./dist/state-machines/volunteers.js"
+    },
+    "./state-machines/weddings": {
+      "types": "./dist/state-machines/weddings.d.ts",
+      "import": "./dist/state-machines/weddings.js"
     }
   },
   "scripts": {
