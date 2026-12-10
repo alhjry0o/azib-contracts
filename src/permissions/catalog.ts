@@ -141,7 +141,9 @@ function buildIds(filter: 'all' | 'base' | 'read', module?: ModuleKey): readonly
       for (const action of resource.actions) {
         const id = `${spec.module}.${resource.resource}.${action}`;
         const sensitive = (SENSITIVE_PERMISSIONS as readonly string[]).includes(id);
-        if (filter === 'base' && sensitive) continue;
+        // Privileged reopening is an explicit grant, never part of a module base grant.
+        const explicitOnly = sensitive || id === 'assist.application.reopen';
+        if (filter === 'base' && explicitOnly) continue;
         if (filter === 'read' && !READ_ACTIONS.includes(action)) continue;
         out.push(id);
       }
