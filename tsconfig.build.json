@@ -11,5 +11,13 @@
     "types": []
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist", "coverage", "src/**/__tests__/**", "tests", "scripts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "coverage",
+    "src/**/__tests__/**",
+    "src/__fixtures__/**",
+    "tests",
+    "scripts"
+  ]
 }
