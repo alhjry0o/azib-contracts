@@ -41,14 +41,15 @@ describe('default role catalog', () => {
     expect(sensitiveGrantsOf('customer_support')).toEqual([]);
   });
 
-  it('auditor is read-only plus append and integrity verification', () => {
+  it('auditor is read-only plus integrity verification', () => {
     const grants = ROLE_GRANTS.auditor;
     for (const id of grants) {
       if (isSensitivePermission(id)) continue;
       const action = id.split('.').at(-1) ?? '';
-      expect(['read', 'list', 'append']).toContain(action);
+      expect(['read', 'list']).toContain(action);
     }
     expect(hasPermission(grants, 'audit.integrity.verify')).toBe(true);
+    expect(hasPermission(grants, 'audit.entry.append')).toBe(false);
   });
 
   it('derives privileged roles from sensitive grants', () => {
