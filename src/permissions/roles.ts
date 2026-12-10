@@ -62,10 +62,12 @@ export const ROLE_GRANTS: Readonly<Record<AdminRole, readonly string[]>> = Objec
       'souk', 'jobs', 'volunteers', 'report', 'notifications', 'users',
     ),
     'report.export.sensitive.request',
+    'report.export.sensitive.approve',
   ]),
   assistance_reviewer: Object.freeze([
     ...baseOf('assist', 'reviews', 'dashboard'),
     'assist.docs.view_sensitive',
+    'assist.pii.reveal',
     'assist.decision.cast_vote',
   ]),
   financial_reviewer: Object.freeze([
@@ -83,7 +85,6 @@ export const ROLE_GRANTS: Readonly<Record<AdminRole, readonly string[]>> = Objec
   customer_support: Object.freeze([...baseOf('users', 'dashboard')]),
   auditor: Object.freeze([
     ...readOf(...MODULE_KEYS),
-    'audit.entry.append',
     'audit.integrity.verify',
   ]),
 } as const);
