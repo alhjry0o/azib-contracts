@@ -5,6 +5,9 @@
 //     -> machine keeps original names; admin axis is ADMIN_* / Admin*.
 //  2) unified application axis vs JOB application machine (6 shared names)
 //     -> job machine is JOB_APPLICATION_* / JobApplication*.
+//  3) admin schemas are ALL Admin-prefixed so they never collide with the
+//     shared entity schemas. `AllowedActions` is re-exported as a TYPE only
+//     from state-machines; the value constructor lives in dto.
 // Subpath imports give the original names on both sides.
 
 export * from './errors';
@@ -69,16 +72,13 @@ export {
   isDisbursementTerminal as isAdminDisbursementTerminal,
 } from './enums';
 
-// Core financial/application machines (original names).
 export * from './state-machines';
 
-// Deferred domain machines.
 export * from './state-machines/partners';
 export * from './state-machines/souk';
 export * from './state-machines/volunteers';
 export * from './state-machines/weddings';
 
-// Jobs: job-machine names are unique; application-machine clashes are aliased.
 export type { JobWorkflowStatus, JobActor, JobTransition } from './state-machines/jobs';
 export {
   JOB_STATUSES,
@@ -112,7 +112,11 @@ export {
 export * from './privacy';
 export * from './search';
 export * from './schemas';
+export * from './schemas/admin';
 export * from './tokens';
 export * from './eligibility';
 export * from './cost-sharing';
 export * from './budget';
+export * from './permissions';
+export * from './sod';
+export * from './dto';
