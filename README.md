@@ -28,3 +28,60 @@
 
 ```bash
 npm install github:<org>/azib-contracts#v0.1.0
+```
+
+`prepare` يبني `dist` عند التثبيت من Git. الاستيراد:
+
+```ts
+import { APPLICATION_STATUSES, migrateLegacyApplicationState } from 'azib-contracts';
+import { canDisbursementTransition } from 'azib-contracts/state-machines';
+import { DISBURSEMENT_STATUSES } from 'azib-contracts/enums'; // محور الإدارة (5)
+```
+
+### 🔴 تصادم أسماء معلن
+
+أربعة أسماء مشتركة بين **محور الصرف الإداري (5 قيم)** و**آلة الصرف العاملة (6 قيم)**:
+`DISBURSEMENT_STATUSES` · `DISBURSEMENT_TRANSITIONS` · `canDisbursementTransition` · `isDisbursementTerminal`.
+
+- من **الجذر**: أسماء الآلة أصلية، ومحور الإدارة بـ`ADMIN_*` / `AdminDisbursementStatus`.
+- من **المسار الفرعي**: الأسماء الأصلية على الطرفين.
+
+**لا قيمة حالة أُعيدت تسميتها.** أي تغيير في أسماء الحالات يستلزم **إصداراً رئيسياً + ADR**.
+
+---
+
+## الإصدار والترقية
+
+- **Semver.** تغيير أسماء/قيم الحالات أو حذف تصدير ⇒ **major**.
+- إضافة تصدير أو حقل اختياري ⇒ **minor**. إصلاح بلا تغيير عقد ⇒ **patch**.
+- الوسم `vX.Y.Z` يُطلق `release.yml`: فحوص كاملة ثم بناء `dist` وإرفاقه بالوسم.
+- `CHANGELOG.md` يُحدَّث مع كل وسم.
+
+---
+
+## التطوير
+
+```bash
+bash scripts/copy-from-mobile.sh ../azib-mobile   # نسخ حرفي (لا يكتب في Mobile)
+npm install
+npm run lint       # فاحص الحدود
+npm run typecheck
+npm test
+npm run build      # tsc + إضافة امتدادات .js في dist فقط
+```
+
+**لا ESLint/Prettier هنا:** الملفات المنسوخة **حرفية**، وإعادة تشكيلها كانت ستكسر الحرفية. بوابة الجودة هي **فاحص الحدود + typecheck + الاختبارات**.
+
+---
+
+## قيود صادقة
+
+- **`azib-mobile` لم يُمسّ في AD03.** الملفات المنقولة **ما زالت موجودة هناك**؛ حذفها في **M2b**. ⇒ ازدواج مؤقت معلن.
+- **4 اختبارات تبقى في Mobile** لأنها تعتمد `@/i18n` أو أنواع المستودعات (جدول الأعداد في تقرير AD03.1).
+- **`zod` غير مثبّت بعد** — لا وحدة حالية تستورده؛ يُثبَّت في AD03.2.
+- **`rules-source.ts` لم يُنقل** (حالة عامة متغيرة) — يُستخرج مصنعه النقي في AD03.2.
+- **`dist` يُبنى ولا يُلتزم في Git**؛ `prepare` يبنيه عند التثبيت.
+
+---
+
+> مستودع عام: **لا أسرار ولا بيانات شخصية حقيقية**.
