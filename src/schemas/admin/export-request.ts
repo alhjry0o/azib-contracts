@@ -1,0 +1,35 @@
+import { z } from 'zod';
+import { IdSchema, IsoDateSchema } from '../common';
+
+export const AdminExportScopeSchema = z.enum(['aggregate', 'sensitive']);
+export const AdminExportStatusSchema = z.enum([
+  'requested',
+  'approved',
+  'rejected',
+  'expired',
+]);
+
+/** An approved SENSITIVE export must name a second person (two-person rule). */
+export const AdminExportRequestSchema = z
+  .object({
+    id: IdSchema,
+    scope: AdminExportScopeSchema,
+    status: AdminExportStatusSchema,
+    requestedBy: IdSchema,
+    approvedBy: IdSchema.nullable().optional(),
+    reasonKey: z.string().min(1).max(160),
+    requestedAt: IsoDateSchema,
+    decidedAt: IsoDateSchema.nullable().optional(),
+  })
+  .refine(
+    (value) =>
+      !(value.scope === 'sensitive' && value.status === 'approved') ||
+      (Boolean(value.approvedBy) && value.approvedBy !== value.requestedBy),
+    { message: 'admin:validation.exportSecondApprover', path: ['approvedBy'] },
+  );
+
+export const CreateAdminExportRequestInputSchema = z.object({
+  scope: AdminExportScopeSchema,
+  requestedBy: IdSchema,
+  reasonKey: z.string().min(1).max(160),
+});
