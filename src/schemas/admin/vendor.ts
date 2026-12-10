@@ -1,0 +1,19 @@
+import { z } from 'zod';
+import { IdSchema, IsoDateSchema } from '../common';
+
+export const AdminVendorStatusSchema = z.enum(['draft', 'active', 'suspended']);
+
+/** No phone/email here: contact is an opaque reference, never raw PII. */
+export const AdminVendorSchema = z.object({
+  id: IdSchema,
+  name: z.string().min(1).max(200),
+  category: z.string().min(1).max(100),
+  status: AdminVendorStatusSchema,
+  contactRef: IdSchema.nullable().optional(),
+  createdAt: IsoDateSchema,
+});
+
+export const CreateAdminVendorInputSchema = z.object({
+  name: z.string().min(1).max(200),
+  category: z.string().min(1).max(100),
+});
