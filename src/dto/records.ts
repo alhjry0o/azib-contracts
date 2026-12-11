@@ -1,6 +1,6 @@
 // Allocation and disbursement are RECORDS, never donation statuses.
 // `allocated` / `disbursed` must not appear in any donation status union.
-import type { FinanceDisbursementStatus } from '../enums/disbursement';
+import type { DisbursementStatus } from '../enums/disbursement';
 
 /** Structural lifecycle of an allocation record. No quota, no threshold. */
 export const ALLOCATION_RECORD_STATUSES = ['proposed', 'approved', 'cancelled'] as const;
