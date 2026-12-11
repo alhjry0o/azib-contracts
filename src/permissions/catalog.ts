@@ -174,15 +174,31 @@ export interface ParsedPermission {
   readonly action: string;
 }
 
+/**
+ * Derived once from SPEC, where `module` is already a ModuleKey and every
+ * resource/action is a non-empty literal. No indexed access and no redundant
+ * defensive guard — so there is no unreachable branch to cover.
+ * Behaviour is identical for every possible input.
+ */
+function buildParsed(): ReadonlyMap<string, ParsedPermission> {
+  const map = new Map<string, ParsedPermission>();
+  for (const spec of SPEC) {
+    for (const resource of spec.resources) {
+      for (const action of resource.actions) {
+        map.set(
+          `${spec.module}.${resource.resource}.${action}`,
+          Object.freeze({ module: spec.module, resource: resource.resource, action }),
+        );
+      }
+    }
+  }
+  return map;
+}
+const PARSED_PERMISSIONS = buildParsed();
+
 /** Returns null for anything not in the catalog — never a guess. */
 export function parsePermission(value: string): ParsedPermission | null {
-  if (!isPermission(value)) return null;
-  const parts = value.split('.');
-  const module = parts[0] ?? '';
-  const action = parts[parts.length - 1] ?? '';
-  const resource = parts.slice(1, -1).join('.');
-  if (!isModuleKey(module) || resource.length === 0 || action.length === 0) return null;
-  return Object.freeze({ module, resource, action });
+  return PARSED_PERMISSIONS.get(value) ?? null;
 }
 
 export function modulePermissions(module: ModuleKey): readonly string[] {
