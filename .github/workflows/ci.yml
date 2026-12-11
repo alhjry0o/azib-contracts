@@ -25,6 +25,8 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      - name: Coverage gate (critical paths >= 90%)
+        run: npm run test:coverage
       - name: Build dist
         run: npm run build
       - name: dist is importable by Node ESM
