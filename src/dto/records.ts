@@ -23,7 +23,7 @@ export interface DisbursementRecordDto {
   readonly applicationId: string;
   readonly amount: number;
   readonly currency: 'YER';
-  readonly status: FinanceDisbursementStatus;
+  readonly status: DisbursementStatus;
   readonly proofReference: string | null;
   readonly makerId: string | null;
   readonly checkerId: string | null;
